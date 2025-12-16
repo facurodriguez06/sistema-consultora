@@ -1,0 +1,195 @@
+/* ============================================
+   NOTIFICATIONS - Sistema personalizado
+   ============================================ */
+
+#notification-container {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+}
+
+.notification {
+  background: rgba(30, 41, 59, 0.98);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-left: 4px solid;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.notification.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.notification i:first-child {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.notification-message {
+  flex: 1;
+  color: #e2e8f0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.notification-close {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cbd5e1;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.notification-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+/* Tipos de notificación */
+.notification-success {
+  border-left-color: #10b981;
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.15) 0%,
+    rgba(30, 41, 59, 0.98) 30%
+  );
+}
+
+.notification-success i:first-child {
+  color: #10b981;
+}
+
+.notification-error {
+  border-left-color: #f87171;
+  background: linear-gradient(
+    135deg,
+    rgba(248, 113, 113, 0.15) 0%,
+    rgba(30, 41, 59, 0.98) 30%
+  );
+}
+
+.notification-error i:first-child {
+  color: #f87171;
+}
+
+.notification-warning {
+  border-left-color: #fbbf24;
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.15) 0%,
+    rgba(30, 41, 59, 0.98) 30%
+  );
+}
+
+.notification-warning i:first-child {
+  color: #fbbf24;
+}
+
+.notification-info {
+  border-left-color: #60a5fa;
+  background: linear-gradient(
+    135deg,
+    rgba(96, 165, 250, 0.15) 0%,
+    rgba(30, 41, 59, 0.98) 30%
+  );
+}
+
+.notification-info i:first-child {
+  color: #60a5fa;
+}
+
+/* Modal de confirmación personalizado */
+.confirm-modal {
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(12px);
+}
+
+.confirm-dialog {
+  max-width: 500px;
+  animation: confirmBounce 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes confirmBounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-30px);
+  }
+  70% {
+    transform: scale(1.05) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.confirm-message {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.confirm-dialog .modal-header h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+}
+
+.confirm-dialog .modal-header i {
+  color: #60a5fa;
+}
+
+.confirm-dialog .modal-footer {
+  gap: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #notification-container {
+    top: 1rem;
+    right: 1rem;
+    left: 1rem;
+    max-width: none;
+  }
+
+  .notification {
+    padding: 1rem;
+  }
+
+  .confirm-dialog {
+    width: 95%;
+    margin: 1rem auto;
+  }
+}
+
+/* Animación de salida */
+@keyframes slideOut {
+  to {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}

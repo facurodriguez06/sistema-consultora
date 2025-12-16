@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Consultoría - CORRECTO</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS Premium -->
+    <link rel="stylesheet" href="css/styles-premium.css">
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div id="app-container" class="app-container">
+        <!-- LOGIN PAGE -->
+        <div id="login-page">
+            <div class="login-container">
+                <h1 class="login-logo">
+                    <i class="fas fa-briefcase"></i> Sistema de Consultoría
+                </h1>
+                <p class="login-subtitle">✅ Sistema CORRECTO según Enunciado</p>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-username" class="form-label">Usuario</label>
+                        <input type="text" id="login-username" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password" class="form-label">Contraseña</label>
+                        <input type="password" id="login-password" class="form-control" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </button>
+                </form>
+
+                <div class="alert alert-info mt-3">
+                    <strong>Usuarios de prueba:</strong><br>
+                    • <strong>socio</strong> / socio123 (Socio de Consultora)<br>
+                    • <strong>jperez</strong> / consultor123 (Consultor)<br>
+                    • <strong>cliente1</strong> / cliente123 (Cliente)<br>
+                    <br>
+                    <small><strong>✅ Sistema Re-implementado Correctamente:</strong><br>
+                        Convenios · Asignación Automática · Facturación Mensual</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="hidden">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <p><strong>Usuario:</strong> <span id="user-name"></span></p>
+                            <p><strong>Rol:</strong> <span id="user-role"></span></p>
+                        </div>
+                        <button id="logout-btn" class="btn btn-danger" onclick="app.logout()">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content"></div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS DEL SISTEMA CORRECTO (en orden) -->
+
+    <!-- 1. MODELOS -->
+    <script src="js/models/Usuario.js"></script>
+    <script src="js/models/Cliente.js"></script>
+    <script src="js/models/Consultor.js"></script>
+    <script src="js/models/TipoServicio.js"></script>
+    <script src="js/models/DisponibilidadMensual.js"></script>
+    <script src="js/models/Convenio.js"></script>
+    <script src="js/models/ConfiguracionTarifas.js"></script>
+    <script src="js/models/SolicitudServicio.js"></script>
+    <script src="js/models/Factura.js"></script>
+
+    <!-- 2. UTILIDADES -->
+    <script src="js/utils/Storage.js"></script>
+    <script src="js/utils/Validaciones.js"></script>
+    <script src="js/utils/Utils.js"></script>
+    <script src="js/utils/notifications.js"></script>
+
+    <!-- 3. CONTROLADORES -->
+    <script src="js/controllers/BasicosController.js"></script>
+    <script src="js/controllers/AuxiliaresController.js"></script>
+    <script src="js/controllers/ConvenioController.js"></script>
+    <script src="js/controllers/SolicitudServicioController.js"></script>
+    <script src="js/controllers/FacturacionController.js"></script>
+
+    <!-- 4. APLICACIÓN COMPLETA -->
+    <script src="js/app-complete.js"></script>
+    <script src="js/app-crud-extensions.js"></script> <!-- CRUD para Socio -->
+    <script src="js/app-missing-features.js"></script> <!-- Funcionalidades faltantes -->
+</body>
+
+</html>
